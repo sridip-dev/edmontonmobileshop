@@ -289,6 +289,13 @@
   z-index: 0;
 }
 
+/* Allow vertical page scrolling over the 3D canvas on mobile */
+@media (max-width: 767px) {
+  .phone-canvas-mobile canvas {
+    touch-action: pan-y !important;
+  }
+}
+
 /* Floating WhatsApp Button (as per add-whatsapp skill) */
 .floating-whatsapp-btn {
   width: 54px;
