@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-brand-primary: #064789;
+    --color-brand-secondary: #427AA1;
+    --color-brand-bg: #EBF2FA;
+    --color-brand-sage: #679436;
+    --color-brand-accent: #A5BE00;
+    --font-sans: 'Nunito', sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-primary);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-bg);
+    overflow-x: hidden;
+    width: 100%;
+    min-height: 100vh;
+  }
+}
+
+/* Custom Neumorphic Styling System */
+/* Base Neumorphic Raised Surface */
+.neu-raised {
+  background: #EBF2FA;
+  box-shadow: 
+    6px 6px 16px rgba(6, 71, 137, 0.07), 
+    -6px -6px 16px rgba(255, 255, 255, 0.85);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-raised:hover {
+  box-shadow: 
+    8px 8px 22px rgba(6, 71, 137, 0.11), 
+    -8px -8px 22px rgba(255, 255, 255, 0.95);
+}
+
+/* Neumorphic Large Surface */
+.neu-raised-lg {
+  background: #EBF2FA;
+  box-shadow: 
+    10px 10px 24px rgba(6, 71, 137, 0.08), 
+    -10px -10px 24px rgba(255, 255, 255, 0.9);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Neumorphic Pressed Surface (Inset) */
+.neu-pressed {
+  background: #EBF2FA;
+  box-shadow: 
+    inset 4px 4px 10px rgba(6, 71, 137, 0.08), 
+    inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+}
+
+/* Testimonial Card Quote Pseudo Element */
+.neu-quote-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.neu-quote-card::after {
+  content: "“";
+  position: absolute;
+  top: 3.2rem;
+  right: 1.25rem;
+  font-size: 8.5rem;
+  line-height: 0.8;
+  font-family: Georgia, serif;
+  font-weight: 900;
+  color: rgba(66, 122, 161, 0.28);
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+  transform-origin: top right;
+}
+
+.neu-quote-card:hover::after {
+  transform: scale(0.65);
+  color: rgba(66, 122, 161, 0.38);
+}
+
+/* Optimized Interactive Buttons */
+.neu-btn-primary {
+  background: #064789;
+  color: #FFFFFF;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.14),
+    0 1px 2px rgba(15, 23, 42, 0.08);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-btn-primary:hover {
+  background: #0855a3;
+  transform: translateY(-1px);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.18),
+    0 2px 4px rgba(15, 23, 42, 0.1);
+}
+
+.neu-btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.neu-btn-secondary {
+  background: #EBF2FA;
+  color: #064789;
+  box-shadow: 
+    0 4px 14px rgba(6, 71, 137, 0.07), 
+    0 1px 3px rgba(255, 255, 255, 0.8);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(66, 122, 161, 0.15);
+}
+
+.neu-btn-secondary:hover {
+  color: #427AA1;
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 20px rgba(6, 71, 137, 0.12), 
+    0 2px 6px rgba(255, 255, 255, 0.95);
+  border-color: rgba(66, 122, 161, 0.3);
+}
+
+.neu-btn-secondary:active {
+  transform: translateY(0);
+  box-shadow: 
+    inset 0 2px 5px rgba(6, 71, 137, 0.1);
+}
+
+.neu-btn-accent {
+  background: #A5BE00;
+  color: #064789;
+  font-weight: 800;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.12),
+    0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-btn-accent:hover {
+  background: #b5cf00;
+  transform: translateY(-1px);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.16),
+    0 2px 4px rgba(15, 23, 42, 0.08);
+}
+
+.neu-btn-accent:active {
+  transform: translateY(0);
+  box-shadow: 
+    inset 0 3px 6px rgba(6, 71, 137, 0.25);
+}
+
+/* Custom Desktop Scrollbar */
+@media (min-width: 769px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EBF2FA;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #427AA1;
+    border-radius: 5px;
+    border: 2px solid #EBF2FA;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #064789;
+  }
+}
+
+/* Animations & Keyframes */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Utility to ensure zero horizontal scroll on small screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* CTA Section Colourful Organic Pseudo-Element Blobs */
+@keyframes ctaBlobFloatA {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(28px, -22px) scale(1.08) rotate(12deg); }
+}
+
+@keyframes ctaBlobFloatB {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(-24px, 18px) scale(1.06) rotate(-10deg); }
+}
+
+.cta-blob-surface {
+  position: relative;
+  background: radial-gradient(circle at 18% 22%, rgba(66, 122, 161, 0.32), transparent 45%),
+              radial-gradient(circle at 82% 78%, rgba(103, 148, 54, 0.2), transparent 45%),
+              #064789;
+  isolation: isolate;
+}
+
+.cta-blob-surface::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 440px;
+  height: 440px;
+  border-radius: 62% 38% 46% 54% / 60% 63% 37% 40%;
+  background: linear-gradient(135deg, rgba(165, 190, 0, 0.58) 0%, rgba(103, 148, 54, 0.42) 55%, rgba(56, 189, 248, 0.35) 100%);
+  filter: blur(72px);
+  pointer-events: none;
+  z-index: 0;
+  animation: ctaBlobFloatA 12s ease-in-out infinite;
+}
+
+.cta-blob-surface::after {
+  content: "";
+  position: absolute;
+  bottom: -140px;
+  left: -90px;
+  width: 480px;
+  height: 480px;
+  border-radius: 41% 59% 47% 53% / 51% 39% 61% 49%;
+  background: linear-gradient(225deg, rgba(56, 189, 248, 0.5) 0%, rgba(66, 122, 161, 0.55) 55%, rgba(165, 190, 0, 0.35) 100%);
+  filter: blur(78px);
+  pointer-events: none;
+  z-index: 0;
+  animation: ctaBlobFloatB 15s ease-in-out infinite;
+}
+
+.cta-card-blobs {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.cta-card-blobs::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  left: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 58% 42% 55% 45% / 48% 59% 41% 52%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(66, 122, 161, 0.18) 55%, transparent 75%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cta-card-blobs::after {
+  content: "";
+  position: absolute;
+  bottom: -80px;
+  right: -50px;
+  width: 260px;
+  height: 260px;
+  border-radius: 46% 54% 39% 61% / 57% 44% 56% 43%;
+  background: radial-gradient(circle, rgba(165, 190, 0, 0.45) 0%, rgba(250, 204, 21, 0.2) 50%, transparent 75%);
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Floating WhatsApp Button (as per add-whatsapp skill) */
+.floating-whatsapp-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 9990;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-whatsapp-btn:hover {
+  background: #20BA5A;
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.6);
+}
+
+@media (max-width: 768px) {
+  .floating-whatsapp-btn {
+    width: 48px;
+    height: 48px;
+  }
+}
